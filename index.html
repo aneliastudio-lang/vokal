@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vokal — хрестоматия песенного репертуара</title>
+<style>
+  :root { --bg:#0f1220; --card:#191d33; --accent:#7c5cff; --muted:#9aa0b4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:#eef0ff; }
+  header { padding: 2rem 1.5rem 1rem; text-align:center; }
+  header h1 { margin:0; font-size:2rem; letter-spacing:.03em; }
+  header p { color:var(--muted); margin:.4rem 0 0; }
+  main { display:grid; grid-template-columns: 320px 1fr; gap:1.5rem; padding:1.5rem; max-width:1100px; margin:0 auto; }
+  #list { display:flex; flex-direction:column; gap:.6rem; }
+  .song-card { background:var(--card); border-radius:12px; padding:.9rem 1rem; cursor:pointer; border:1px solid transparent; transition:border-color .15s; }
+  .song-card:hover { border-color:#3a4066; }
+  .song-card.active { border-color:var(--accent); }
+  .song-card h3 { margin:0 0 .2rem; font-size:1.05rem; }
+  .song-card .meta { color:var(--muted); font-size:.85rem; }
+  #detail { background:var(--card); border-radius:14px; padding:1.5rem 1.75rem; min-height:60vh; }
+  #detail h2 { margin-top:0; }
+  #detail .credits { color:var(--muted); margin-bottom:1rem; }
+  #lyrics { white-space:pre-wrap; line-height:1.7; font-size:1.05rem; }
+  .badge { display:inline-block; background:#262b4a; color:#c9cdf0; border-radius:999px; padding:.15rem .6rem; font-size:.78rem; margin-right:.35rem; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vokal</h1>
+  <p>Хрестоматия песенного репертуара</p>
+</header>
+<main>
+  <nav id="list" aria-label="Список песен"></nav>
+  <article id="detail"><p>Выберите песню из списка.</p></article>
+</main>
+<script>
+const songs = [
+  {id:"den-pobedy", title:"День Победы", year:1975, music:"Давид Тухманов", lyrics:"Владимир Харитонов", genre:"Патриотическая песня", tags:["праздничная","хор"], difficulty:"Средне",
+   text:`День Победы, как он был от нас далёк,\nКак в костре потухшем таял уголёк.\nБыли версты, обгорелые, в пыли,\nЭтот день мы приближали, как могли.\n\nЭтот День Победы\nПорохом пропах,\nЭто праздник\nС сединою на висках.\nЭто радость\nСо слезами на глазах.\nДень Победы! День Победы!\n\nДни и ночи у мартеновских печей\nНе смыкала наша Родина очей.\nДни и ночи битву тяжёлую вели —\nЭтот день мы приближали, как могли.\n\nЭтот День Победы\nПорохом пропах,\nЭто праздник\nС сединою на висках.\nЭто радость\nСо слезами на глазах.\nДень Победы! День Победы!\n\nЗдравствуй, Победа! Нас не могло не быть,\nМы умели жить, любить и победить.\nИ на всей земле колокола звенят —\nЭтот день мы приближали, как могли.`},
+  {id:"katyusha", title:"Катюша", year:1938, music:"Матвей Блантер", lyrics:"Михаил Исаковский", genre:"Советская песня", tags:["лирическая","хор"], difficulty:"Легко",
+   text:`Расцветали яблони и груши,\nПоплыли туманы над рекой.\nВыходила на берег Катюша,\nНа высокий берег, на крутой.\n\nВыходила, песню заводила\nПро степного сизого голубя,\nПро любимого, защищавшего\nПрелести родимой земли.\n\nОй, да песня, песня девичья,\nТы лети за солнцем на восток,\nИ любимому другу шепни\nПривет от девушки-подруги.\n\nПусть он вспомнит девушку простую,\nИ услышит, как она поёт,\nПусть он землю целует родную,\nЧто её с любовью стережёт.`},
+  {id:"podmoskovnye-vechera", title:"Подмосковные вечера", year:1956, music:"Василий Соловьёв-Седой", lyrics:"Михаил Матусовский", genre:"Лирическая эстрада", tags:["вальс","соло"], difficulty:"Легко",
+   text:`Не слышно шума городского,\nСпокойны сумерки и свет.\nНад рекою плещется прохладой\nИюльский тихий вечер.\n\nГаснут зори, всё ярче звёзды,\nСпит трава под росой.\nИ поют задумчиво и серьёзно\nПодмосковные вечера.\n\nВечера, вечера,\nПодмосковные вечера.\n\nМимо сада, где в чаще тёмной\nСоловей завёл свою песню,\nМы идём тропинкой знакомой\nПодмосковные вечера.\n\nГаснут зори, всё ярче звёзды,\nСпит трава под росой.\nИ поют задумчиво и серьёзно\nПодмосковные вечера.`},
+  {id:"smuglyanka", title:"Смуглянка", year:1940, music:"Анатолий Новиков", lyrics:"Яков Шведов", genre:"Песня Гражданской войны", tags:["походная","хор"], difficulty:"Средне",
+   text:`Как на вольной украиночке,\nПриднестровской стороне,\nМы с буржуями дрались почём —\nГнали их к Чёрному морю.\n\nА потом, а потом,\nА потом мы танцевали гопак.\n\nКак-то раз под вечер старый атаман,\nВ синей будёновке, с шашкой у седла,\nПодъехал к хате, где нас собирала\nКомсомольская дружная семья.\n\nТам, среди вишень, у тихого Дона,\nЮность моя песни звонкие пела.\nИ смуглянка-молдаванка\nШла со мной рядом тогда.\n\nА потом, а потом,\nА потом мы танцевали гопак.\n\nСтало вдруг привольней на душе,\nЗапело сердце, и пламя вспыхнуло.\nИ тогда сказала мне смуглянка:\n«Будешь со мною вместе ты».\n\nА потом, а потом,\nА потом мы танцевали гопак.`},
+  {id:"u-volshebnogo-zelenogo-luka", title:"У волшебного зелёного лука", year:1968, music:"Александр Зацепин", lyrics:"Леонид Дербенёв", genre:"Эстрадная песня", tags:["детская","весёлая"], difficulty:"Легко",
+   text:`У волшебного зелёного лука\nЕсть три стрелки: первая — для друзей,\nВторая — для врагов, а третья — на всякий\nСлучай, если встретится злодей.\n\nЕсли друг попал в беду большую,\nЕсли нужно выручать скорей,\nТы сорви одну стрелку зелёную\nИ позвать на помощь всех сумей.\n\nНу а если повстречался злобный вражина,\nНе зевай — стрелу достань скорей,\nИ тогда любая небылица\nРастает, как утренний туман.`},
+  {id:"mir-trebuet-muzhikov", title:"Мир требует мужчин", year:1983, music:"Давид Тухманов", lyrics:"Александр Григорьев", genre:"Патриотическая песня", tags:["гражданская","хор"], difficulty:"Средне",
+   text:`Пусть всегда будет солнце,\nПусть всегда будет небо,\nПусть всегда будет мама,\nПусть всегда буду я.\n\nМир требует мужчин —\nТаков его устав.\nИ каждый из нас должен\nЗа мир стоять стеной.\n\nПусть не будет войны никогда,\nПусть закат догорает в тиши.\nНам нужен мир на всей планете,\nНам нужен мир — ты лишь скажи.`}
+];
+
+const listEl = document.getElementById('list');
+const detailEl = document.getElementById('detail');
+
+songs.forEach((s, i) => {
+  const card = document.createElement('div');
+  card.className = 'song-card';
+  card.innerHTML = `<h3>${s.title}</h3><div class="meta">${s.music} — ${s.lyrics}, ${s.year}</div>`;
+  card.onclick = () => {
+    document.querySelectorAll('.song-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    detailEl.innerHTML = `
+      <h2>${s.title}</h2>
+      <div class="credits">Музыка: ${s.music} · Слова: ${s.lyrics} · ${s.year}</div>
+      <div><span class="badge">${s.genre}</span><span class="badge">${s.difficulty}</span>${s.tags.map(t=>`<span class="badge">#${t}</span>`).join('')}</div>
+      <div id="lyrics" style="margin-top:1.25rem">${s.text}</div>`;
+  };
+  listEl.appendChild(card);
+});
+
+if (songs.length) listEl.firstChild.click();
+</script>
+</body>
+</html>
